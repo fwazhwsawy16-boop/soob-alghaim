@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صوب الغيم - قهوة مختصة</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- الهيدر -->
+  <header class="hero">
+    <h1>صوب الغيم</h1>
+    <p class="subtitle">قهوة مختصة</p>
+  </header>
+
+  <!-- قائمة المنتجات -->
+  <main class="container">
+    <h2 class="section-title">قائمة المنتجات</h2>
+
+    <div class="products-grid">
+      <div class="product-card">
+        <img src="5857007572999672586_121.jpg" alt="آيس لاتيه"
+          style="width: 100%; height: 140px; object-fit: cover; border-radius: 12px;">
+        <h3>آيس لاتيه</h3>
+        <p class="price">14 ريال</p>
+        <button class="add-btn" onclick="addToCart('آيس لاتيه', 14)">أضف للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="5860607159320645964_120.jpg" alt="قهوة أمريكية"
+          style="width: 100%; height: 140px; object-fit: cover; border-radius: 12px;">
+        <h3>قهوة أمريكية</h3>
+        <p class="price">10 ريال</p>
+        <button class="add-btn" onclick="addToCart('قهوة أمريكية', 10)">أضف للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="5857007572999672589_121.jpg" alt="ميلك شيك"
+          style="width: 100%; height: 140px; object-fit: cover; border-radius: 12px;">
+        <h3>ميلك شيك</h3>
+        <p class="price">18 ريال</p>
+        <button class="add-btn" onclick="addToCart('ميلك شيك', 18)">أضف للسلة</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- الفوتر -->
+  <footer>
+    <p>© 2026 صوب الغيم - جميع الحقوق محفوظة</p>
+  </footer>
+
+  <!-- الشريط السفلي العائم للسلة -->
+  <div id="floating-cart" class="floating-cart hidden" onclick="openCartModal()">
+    <div class="cart-info">
+      <span id="cart-count" class="badge">0</span>
+      <span>عرض السلة وإتمام الطلب</span>
+    </div>
+    <span id="cart-bar-total" class="bar-total">0 ريال</span>
+  </div>
+
+  <!-- النافذة المنبثقة لإتمام الطلب -->
+  <div id="cart-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>تفاصيل طلبك</h3>
+        <button class="close-btn" onclick="closeCartModal()">✕</button>
+      </div>
+
+      <div id="cart-items" class="cart-items"></div>
+
+      <div class="order-type-group">
+        <button type="button" id="btn-pickup" class="type-btn active" onclick="setOrderType('استلام من الشباك')">استلام
+          من الشباك</button>
+        <button type="button" id="btn-delivery" class="type-btn" onclick="setOrderType('توصيل للمنزل')">توصيل
+          للمنزل</button>
+      </div>
+
+      <div class="form-group">
+        <input type="text" id="customer-name" placeholder="الاسم الكريم" />
+        <input type="tel" id="customer-phone" placeholder="رقم الجوال (مثال: 05XXXXXXXX)" />
+        <input type="text" id="customer-address" class="hidden" placeholder="الحي / رابط الموقع للتوصيل" />
+        <textarea id="order-notes" rows="2" placeholder="ملاحظات إضافية (سكر زيادة، نوع الحليب...)"></textarea>
+      </div>
+
+      <div class="modal-footer">
+        <div class="total-row">
+          <span>الإجمالي:</span>
+          <strong id="modal-total">0 ريال</strong>
+        </div>
+        <button id="submit-order-btn" class="whatsapp-btn" onclick="submitOrderToFirebase()">تأكيد وإرسال الطلب</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة عرض الرقم التسلسلي للعميل بعد الإرسال -->
+  <div id="success-modal" class="modal hidden">
+    <div class="modal-content" style="text-align: center; padding: 30px 20px;">
+      <div style="font-size: 48px; margin-bottom: 10px;">☕✅</div>
+      <h3 style="margin-bottom: 8px;">تم إرسال seطلبك للباريستا!</h3>
+      <p style="color: #666; margin-bottom: 15px;">رقم طلبك التسلسلي هو:</p>
+      <div id="order-serial-display" style="font-size: 46px; font-weight: bold; color: #5c3d24; background: #f5ebe0; padding: 15px; border-radius: 16px; margin-bottom: 20p
+      x; border: 2px dashed #5c3d24;">
+        #1
+      </div>
+      <p style="font-size: 14px; color: #777; margin-bottom: 20px;">احتفظ بهذا الرقم عند الاستلام من الشباك</p>
+      <button class="whatsapp-btn" onclick="closeSuccessModal()">طلب جديد</button>
+    </div>
+  </div>
+
+  <!-- مكتبات Firebase -->
+  <script src="https://gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
