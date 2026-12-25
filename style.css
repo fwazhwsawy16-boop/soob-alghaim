@@ -331,3 +331,12 @@ footer {
   color: #6f4e37;
   font-weight: bold;
 }
+/* تنسيق شريط التصنيفات أفقياً في الجوال */
+.categories, .category-bar, .filter-buttons {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 10px;
+  justify-content: center;
+  padding: 10px;
+}
