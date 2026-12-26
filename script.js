@@ -169,3 +169,22 @@ function submitOrderToFirebase() {
     });
   });
 }
+// تفعيل تصفية المنتجات حسب التصنيف
+function filterProducts(category, clickedButton) {
+  // 1. إزالة التحديد عن جميع الأزرار وتفعيل الزر المضغوط
+  const buttons = document.querySelectorAll('.cat-item');
+  buttons.forEach(btn => btn.classList.remove('active'));
+  clickedButton.classList.add('active');
+
+  // 2. إظهار المنتجات المطابقة للتصنيف وإخفاء البقية
+  const products = document.querySelectorAll('.product-card');
+  products.forEach(product => {
+    const productCategory = product.getAttribute('data-category');
+    
+    if (category === 'all' || productCategory === category) {
+      product.style.display = 'flex';
+    } else {
+      product.style.display = 'none';
+    }
+  });
+}
