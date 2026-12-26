@@ -23,8 +23,22 @@
   <main class="container">
     <h2 class="section-title">قائمة المنتجات</h2>
 
+    <div class="categories">
+  <button class="cat-item active" onclick="filterProducts('all', this)">
+    <span>الكل</span>
+  </button>
+  <button class="cat-item" onclick="filterProducts('cold', this)">
+    <span>المشروبات الباردة</span>
+  </button>
+  <button class="cat-item" onclick="filterProducts('hot', this)">
+    <span>المشروبات الساخنة</span>
+  </button>
+  <button class="cat-item" onclick="filterProducts('dessert', this)">
+    <span>الحلى</span>
+  </button>
+</div>
     <div class="products-grid">
-      <div class="product-card">
+      <div class="product-card"data-category="hot">
         <img src="5857007572999672586_121.jpg" alt="آيس لاتيه"
           style="width: 100%; height: 140px; object-fit: cover; border-radius: 12px;">
         <h3>آيس لاتيه</h3>
@@ -32,7 +46,7 @@
         <button class="add-btn" onclick="addToCart('آيس لاتيه', 14)">أضف للسلة</button>
       </div>
 
-      <div class="product-card">
+      <div class="product-card"data-category="cold">
         <img src="5860607159320645964_120.jpg" alt="قهوة أمريكية"
           style="width: 100%; height: 140px; object-fit: cover; border-radius: 12px;">
         <h3>قهوة أمريكية</h3>
