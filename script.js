@@ -157,6 +157,8 @@ function submitOrderToFirebase() {
       status: "جديد",
       time: new Date().toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit" })
     }).then(() => {
+      localStorage.setItem("lastOrderId", newOrderRef.key);
+  trackOrderStatus(newOrderRef.key);
       cart = [];
       updateCartUI();
       closeCartModal();
@@ -188,3 +190,31 @@ function filterProducts(category, clickedButton) {
     }
   });
 }
+// مراقبة حالة الطلب وتحديث الشريط للعميل
+function trackOrderStatus(orderId) {
+  const trackerBox = document.getElementById("orderTrackerBox");
+  const statusText = document.getElementById("orderStatusText");
+
+  database.ref("orders/" + orderId + "/status").on("value", (snapshot) => {
+    const status = snapshot.val();
+    if (status) {
+      trackerBox.style.display = "block";
+      statusText.innerText = status;
+
+      if (status.includes("تم التسليم")) {
+        setTimeout(() => {
+          trackerBox.style.display = "none";
+          localStorage.removeItem("lastOrderId");
+        }, 10000);
+      }
+    }
+  });
+}
+
+// استرجاع حالة الطلب عند تحديث الصفحة
+window.addEventListener("DOMContentLoaded", () => {
+  const savedOrderId = localStorage.getItem("lastOrderId");
+  if (savedOrderId) {
+    trackOrderStatus(savedOrderId);
+  }
+});
