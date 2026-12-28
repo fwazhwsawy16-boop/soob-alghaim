@@ -171,7 +171,7 @@
           <div class="order-card">
             <div>
               <div class="card-header">
-                <span class="serial-badge">#${order.serial}</span>
+                <span class="serial-badge">#${order.serial} - ${order.status || "جديد"}</span>
                 <span class="order-type">${order.orderType || "استلام"} • ${order.time || ""}</span>
               </div>
               <ul class="items-list">${itemsHTML}</ul>
@@ -182,15 +182,26 @@
                 <div>💰 الإجمالي: <strong>${order.total} ريال</strong></div>
               </div>
             </div>
-            <button class="done-btn" onclick="completeOrder('${id}')">تم التجهيز والتسليم ✔</button>
+            <div style="display: flex; gap: 6px; margin-top: 10px;">
+  <button class="done-btn" style="background: #f59e0b; flex: 1;" onclick="updateStatus('${id}', 'جاري التجهيز')">
+    ☕ جاري التجهيز
+  </button>
+  <button class="done-btn" style="background: #10b981; flex: 1;" onclick="updateStatus('${id}', 'جاهز')">
+    ✅ الطلب جاهز
+  </button>
+  <button class="done-btn" style="background: #6b7280; flex: 1;" onclick="updateStatus('${id}', 'مكتمل')">
+    📦 تم التسليم
+  </button>
+</div>
           </div>
        ` ;
       });
     });
 
-    function completeOrder(orderId) {
-      database.ref("orders/" + orderId).update({ status: "مكتمل" });
-    }
+    function updateStatus(orderId, newStatus) {
+  database.ref("orders/" + orderId).update({ status: newStatus });
+}
+    
 
     function resetCounter() {
       if (confirm("هل تريد تصفير العداد ليبدأ الطلب القادم من رقم #1؟")) {
