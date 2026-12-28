@@ -365,6 +365,13 @@ footer {
   cursor: pointer !important;
   transition: all 0.2s ease !important;
 }
+/* إظهار النص والأيقونة بلون فاتح وواضح عند اختيار الصنف */
+.category-btn.active,
+.category-btn.active span,
+.category-btn.active p,
+.category-btn.active i {
+  color: #ffffff !important;
+}
 
 .cat-item.active {
   background-color: #6f4e37 !important;
