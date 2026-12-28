@@ -334,13 +334,6 @@ footer {
   gap: 6px;
   transition: 0.3s;
 }
-
-.cat_item i,
-.cat_item span,
-.cat_item p {
-  color: #4a3525;
-}
-
 /* تنسيق الزر عند اختياره وإظهار الكتابة باللون الأبيض */
 .cat_item.active {
   background-color: #5c4033 !important;
