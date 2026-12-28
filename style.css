@@ -320,61 +320,37 @@ footer {
   font-weight: 600;
   color: #555;
 }
-
-/* لون المربع المختار (النشط) */
-.cat-item.active .cat-box {
-  background-color: #6f4e37; /* لون بني متناسق مع موقعك، أو غيره إلى #00b16a للأخضر */
-  color: #ffffff;
-}
-
-.cat-item.active span {
-  color: #6f4e37;
-  font-weight: bold;
-}
-/* تنسيق شريط التصنيفات أفقياً في الجوال */
-.categories, .category-bar, .filter-buttons {
+/* تنسيق زر الصنف العادي */
+.cat_item {
+  background-color: #ffffff;
+  color: #4a3525;
+  border: 1px solid #e0d6cc;
+  border-radius: 14px;
+  padding: 12px 16px;
+  cursor: pointer;
   display: flex;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  gap: 10px;
-  justify-content: center;
-  padding: 10px;
-}
-.categories {
-  display: grid !important;
-  grid-template-columns: repeat(4, 1fr) !important;
-  gap: 8px !important;
-  margin-bottom: 20px !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: 0.3s;
 }
 
-.cat-item {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 6px !important;
-  padding: 12px 4px !important;
-  background-color: #ffffff !important;
-  border: 1px solid #e6dfd5 !important;
-  border-radius: 16px !important;
-  color: #4a3525 !important;
-  font-family: inherit !important;
-  font-size: 12px !important;
-  font-weight: bold !important;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
-  cursor: pointer !important;
-  transition: all 0.2s ease !important;
+.cat_item i,
+.cat_item span,
+.cat_item p {
+  color: #4a3525;
 }
-/* إظهار النص والأيقونة بلون فاتح وواضح عند اختيار الصنف */
-.category-btn.active,
-.category-btn.active span,
-.category-btn.active p,
-.category-btn.active i {
+
+/* تنسيق الزر عند اختياره وإظهار الكتابة باللون الأبيض */
+.cat_item.active {
+  background-color: #5c4033 !important;
+  border-color: #5c4033 !important;
   color: #ffffff !important;
 }
 
-.cat-item.active {
-  background-color: #6f4e37 !important;
+.cat_item.active i,
+.cat_item.active span,
+.cat_item.active p,
+.cat_item.active div {
   color: #ffffff !important;
-  border-color: #6f4e37 !important;
 }
