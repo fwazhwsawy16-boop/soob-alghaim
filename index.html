@@ -130,7 +130,11 @@
       <button class="whatsapp-btn" onclick="closeSuccessModal()">طلب جديد</button>
     </div>
   </div>
-
+<!-- شريط متابعة حالة الطلب للعميل -->
+<div id="orderTrackerBox" style="display: none; position: fixed; top: 15px; left: 50%; transform: translateX(-50%); background: #5c3d24; color: #fff; padding: 12px 20px; border-radius: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 9999; text-align: center; width: 90%; max-width: 400px;">
+  <div style="font-size: 13px; opacity: 0.9;">حالة طلبك الحالي:</div>
+  <div id="orderStatusText" style="font-size: 16px; font-weight: bold; margin-top: 3px; color: #ffd54f;">تم استلام طلبك 🕒</div>
+</div>
   <!-- مكتبات Firebase -->
   <script src="https://gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
   <script src="https://gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
