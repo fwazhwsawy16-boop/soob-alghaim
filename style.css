@@ -370,3 +370,51 @@ footer {
 .cat_item.active div {
   color: #ffffff !important;
 }
+/* تنسيق أزرار التصنيفات الدائرية */
+.categories {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 20px 0 25px;
+  flex-wrap: wrap;
+}
+
+.cat-item {
+  width: 82px;
+  height: 82px;
+  border-radius: 50% !important;
+  border: 2px solid #d8c7a8;
+  background-color: #ffffff;
+  color: #4a3525;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  padding: 6px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  transition: all 0.25s ease;
+}
+
+.cat-item svg {
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+}
+
+.cat-item span {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.cat-item.active,
+.cat-item:hover {
+  background-color: #5c3d2e !important;
+  color: #ffffff !important;
+  border-color: #5c3d2e !important;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(92, 61, 46, 0.25);
+}
