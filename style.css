@@ -34,6 +34,7 @@ body {
   margin-top: 5px;
   text-shadow: 0 0 8px #ffdf85, 0 0 15px #ffca4b;
 }
+
 .container {
   max-width: 1000px;
   margin: 30px auto;
@@ -53,66 +54,66 @@ body {
 }
 
 .product-card {
-    background: #fff;
-    border-radius: 16px;
-    padding: 14px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-    display: grid;
-    grid-template-columns: 105px 1fr;
-    grid-template-rows: auto auto auto;
-    column-gap: 14px;
-    row-gap: 6px;
-    align-items: center;
-    text-align: right;
-    direction: rtl;
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  display: grid;
+  grid-template-columns: 105px 1fr;
+  grid-template-rows: auto auto auto;
+  column-gap: 14px;
+  row-gap: 6px;
+  align-items: center;
+  text-align: right;
+  direction: rtl;
 }
 
 .product-card img {
-    grid-column: 1;
-    grid-row: 1 / 4;
-    width: 105px;
-    height: 115px;
-    object-fit: cover;
-    object-position: center 30%;
-    border-radius: 12px;
-    margin: 0;
+  grid-column: 1;
+  grid-row: 1 / 4;
+  width: 105px;
+  height: 115px;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 12px;
+  margin: 0;
 }
 
 .product-card h3 {
-    grid-column: 2;
-    grid-row: 1;
-    margin: 0;
-    font-size: 1.05rem;
-    color: #2c1e16;
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  font-size: 1.05rem;
+  color: #2c1e16;
 }
 
 .price {
-    grid-column: 2;
-    grid-row: 2;
-    color: #7c583a;
-    font-weight: bold;
-    font-size: 0.95rem;
-    margin: 0;
+  grid-column: 2;
+  grid-row: 2;
+  color: #7c583a;
+  font-weight: bold;
+  font-size: 0.95rem;
+  margin: 0;
 }
 
 .add-btn {
-    grid-column: 2;
-    grid-row: 3;
-    justify-self: start;
-    background-color: #7c583a;
-    color: #fff;
-    border: none;
-    padding: 8px 18px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-size: 0.9rem;
-    width: auto;
-    margin-top: 4px;
-    transition: 0.2s;
+  grid-column: 2;
+  grid-row: 3;
+  justify-self: start;
+  background-color: #7c583a;
+  color: #fff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  width: auto;
+  margin-top: 4px;
+  transition: 0.2s;
 }
 
 .add-btn:hover {
-    background-color: #5e4129;
+  background-color: #5e4129;
 }
 
 footer {
@@ -292,6 +293,7 @@ footer {
 .hidden {
   display: none !important;
 }
+
 /* تنسيق شريط التصنيفات */
 .categories-section {
   padding: 15px 20px;
@@ -333,6 +335,7 @@ footer {
   font-weight: 600;
   color: #555;
 }
+
 /* تنسيق زر الصنف العادي */
 .cat_item {
   background-color: #ffffff;
