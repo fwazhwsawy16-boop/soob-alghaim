@@ -167,22 +167,21 @@
             const qty = Number(item.qty || 1);
             totalItemsCount += qty;
             productCounts[item.name] = (productCounts[item.name] || 0) + qty;
-            itemsText.push(${item.name} (${qty}));
+            itemsText.push(item.name + " (" + qty + ")");
           });
         }
 
         ordersListEl.innerHTML += 
-          <div class="order-item">
-            <div>
-              <strong>فاتورة #${order.serial || ""}</strong> • <span style="color:#666; font-size:13px;">${order.date || "بدون تاريخ"} | ${order.time || ""}</span>
-              <div style="margin-top:5px; font-size:14px;">👤 ${order.customerName || "عميل"} | 🛍️ ${itemsText.join(" ، ")}</div>
-            </div>
-            <div style="display:flex; align-items:center; gap:12px;">
-              <strong style="color:#10b981; font-size:16px;">${order.total} ريال</strong>
-              <button class="btn-danger" style="padding:5px 10px; font-size:12px;" onclick="deleteSingleOrder('${order.id}')">حذف</button>
-            </div>
-          </div>
-        ;
+          '<div class="order-item">' +
+            '<div>' +
+              '<strong>فاتورة #' + (order.serial  "") + '</strong> • <span style="color:#666; font-size:13px;">' + (order.date  "بدون تاريخ") + ' | ' + (order.time || "") + '</span>' +
+              '<div style="margin-top:5px; font-size:14px;">👤 ' + (order.customerName || "عميل") + ' | 🛍️ ' + itemsText.join(" ، ") + '</div>' +
+            '</div>' +
+            '<div style="display:flex; align-items:center; gap:12px;">' +
+              '<strong style="color:#10b981; font-size:16px;">' + order.total + ' ريال</strong>' +
+              '<button class="btn-danger" style="padding:5px 10px; font-size:12px;" onclick="deleteSingleOrder(\'' + order.id + '\')">حذف</button>' +
+            '</div>' +
+          '</div>';
       });
 
       document.getElementById("total-revenue").innerText = totalRevenue + " ريال";
@@ -197,18 +196,17 @@
         summaryEl.innerHTML = "<p style='color:#888;'>لا توجد مبيعات مسجلة.</p>";
       } else {
         sortedProducts.forEach(([name, count]) => {
-          summaryEl.innerHTML += `
-          <div class="product-row">
-              <span><strong>${name}</strong></span>
-              <span style="background:#f4f1ea; padding:2px 12px; border-radius:12px; font-weight:700;">${count} حبة</span>
-            </div>
-          ;
+          summaryEl.innerHTML += 
+            '<div class="product-row">' +
+              '<span><strong>' + name + '</strong></span>' +
+              '<span style="background:#f4f1ea; padding:2px 12px; border-radius:12px; font-weight:700;">' + count + ' حبة</span>' +
+            '</div>';
         });
       }
     }
 
     function deleteSingleOrder(orderId) {
-      if (confirm("هل أنت متأكد من حذف هذه الفاتورة نهائياً؟")) {
+      if (confirm("هل أنت متأكد من حذف هذه الفاتورة؟")) {
         database.ref("orders/" + orderId).remove();
       }
     }
@@ -217,7 +215,7 @@
       const selectedDate = document.getElementById("date-filter").value;
       const toDelete = selectedDate ? allOrders.filter(o => o.date === selectedDate) : allOrders;
       if (toDelete.length === 0) return alert("لا توجد فواتير لحذفها.");
-      if (confirm(تحذير: سيتم حذف (${toDelete.length}) فاتورة نهائياً من السجل. هل تريد المتابعة؟`)) {
+      if (confirm("تحذير: سيتم حذف الفواتير المعروضة نهائياً. هل تريد المتابعة؟")) {
         toDelete.forEach(o => database.ref("orders/" + o.id).remove());
       }
     }
