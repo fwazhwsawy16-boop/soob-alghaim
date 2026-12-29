@@ -142,7 +142,7 @@
         return;
       }
 
-      const orders = Object.entries(data).filter(([id, order]) => order.status !== "تم التسليم");
+      const orders = Object.entries(data).filter(([id, order]) => order.status !=="مكتمل");
 
       if (orders.length > previousCount) {
         playBeep();
@@ -199,9 +199,12 @@
     });
 
     function updateStatus(orderId, newStatus) {
-  database.ref("orders/" + orderId).update({ status: newStatus });
+  const today = new Date().toISOString().split('T')[0];
+  database.ref("orders/" + orderId).update({ 
+    status: newStatus,
+    date: today
+  });
 }
-    
 
     function resetCounter() {
       if (confirm("هل تريد تصفير العداد ليبدأ الطلب القادم من رقم #1؟")) {
