@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إدارة المبيعات - صوب الغيم</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <script src="https://gstatic.com"></script>
+  <script src="https://gstatic.com"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body { background-color: #f4f1ea; color: #2c251d; padding: 20px; }
+    header {
+      background: #2c251d; color: #fff; padding: 18px 25px; border-radius: 15px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;
+      margin-bottom: 20px;
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px;
+    }
+    .stat-card {
+      background: #fff; padding: 20px; border-radius: 14px; text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-bottom: 4px solid #5c3d2e;
+    }
+    .stat-card h3 { font-size: 14px; color: #7a6a58; margin-bottom: 8px; }
+    .stat-card p { font-size: 26px; font-weight: 700; color: #2c251d; }
+    .box {
+      background: #fff; padding: 20px; border-radius: 14px; margin-bottom: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    .box h2 { font-size: 18px; margin-bottom: 15px; color: #5c3d2e; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+    .filter-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    input[type="date"], button {
+      padding: 8px 14px; border-radius: 8px; border: 1px solid #ccc; font-size: 14px; cursor: pointer;
+    }
+    .btn-primary { background: #5c3d2e; color: #fff; border: none; font-weight: 600; }
+    .btn-danger { background: #c0392b; color: #fff; border: none; font-weight: 600; }
+    .product-row {
+      display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed #e5dec9;
+    }
+    .order-item {
+      border: 1px solid #e5dec9; border-radius: 10px; padding: 15px; margin-bottom: 12px; background: #faf8f5;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    #login-screen {
+      max-width: 360px; margin: 80px auto; background: #fff; padding: 30px; border-radius: 16px;
+      text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    #login-screen input { width: 100%; padding: 12px; margin: 15px 0; border-radius: 8px; border: 1px solid #ccc; text-align: center; font-size: 18px; }
+  </style>
+</head>
+<body>
+
+  <div id="login-screen">
+    <h2>🔒 دخول المالك والإدارة</h2>
+    <p style="font-size: 13px; color: #777; margin-top: 5px;">أدخل الرقم السري للاطلاع على المبيعات</p>
+    <input type="password" id="pin-input" placeholder="••••">
+    <button class="btn-primary" style="width: 100%; padding: 12px;" onclick="checkPin()">دخول</button>
+  </div>
+
+  <div id="dashboard" style="display: none;">
+    <header>
+      <h1>📊 سجل المبيعات والأرباح - صوب الغيم</h1>
+      <div class="filter-bar">
+        <label style="font-size: 14px;">تصفية بالتاريخ:</label>
+        <input type="date" id="date-filter" onchange="renderData()">
+        <button class="btn-primary" onclick="showAllDates()">عرض الكل</button>
+        <button class="btn-danger" onclick="deleteFilteredOrders()">🗑️ حذف الفواتير المعروضة</button>
+      </div>
+    </header>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3>إجمالي المبيعات (المكتملة)</h3>
+        <p id="total-revenue">0 ريال</p>
+      </div>
+      <div class="stat-card">
+        <h3>عدد الفواتير المسلمة</h3>
+        <p id="total-orders">0</p>
+      </div>
+      <div class="stat-card">
+        <h3>إجمالي الأكواب والمنتجات</h3>
+        <p id="total-items">0</p>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>☕ كم بعنا من كل منتج؟</h2>
+      <div id="products-summary"></div>
+    </div>
+
+    <div class="box">
+      <h2>🧾 سجل الفواتير المفصل</h2>
+      <div id="orders-list"></div>
+    </div>
+  </div>
+  <script>
+    const OWNER_PIN = "2026";
+
+    function checkPin() {
+      const input = document.getElementById("pin-input").value;
+      if (input === OWNER_PIN) {
+        document.getElementById("login-screen").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+      } else {
+        alert("الرقم السري غير صحيح!");
+      }
+    }
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA-g7KKToXH72s8EnxKAnztn2jv_hFw8P8",
+      authDomain: "https://firebaseapp.com",
+      databaseURL: "https://firebaseio.com",
+      projectId: "cafe-orders-c9df0",
+      storageBucket: "cafe-orders-c9df0.firebasestorage.app",
+      messagingSenderId: "371270526890",
+      appId: "1:371270526890:web:f987f3f2871b62c132edd3"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const database = firebase.database();
+    let allOrders = [];
+
+    document.getElementById("date-filter").value = new Date().toISOString().split('T')[0];
+
+    database.ref("orders").on("value", (snapshot) => {
+      const data = snapshot.val();
+      allOrders = [];
+      if (data) {
+        Object.entries(data).forEach(([id, order]) => {
+          if (order.status === "مكتمل") {
+            allOrders.push({ id, ...order });
+          }
+        });
+      }
+      renderData();
+    });
+
+    function showAllDates() {
+      document.getElementById("date-filter").value = "";
+      renderData();
+    }
+
+    function renderData() {
+      const selectedDate = document.getElementById("date-filter").value;
+      const filtered = selectedDate 
+        ? allOrders.filter(o => o.date === selectedDate)
+        : allOrders;
+
+      let totalRevenue = 0;
+      let totalItemsCount = 0;
+      const productCounts = {};
+
+      const ordersListEl = document.getElementById("orders-list");
+      ordersListEl.innerHTML = "";
+
+      if (filtered.length === 0) {
+        ordersListEl.innerHTML = "<p style='color:#888; text-align:center;'>لا توجد فواتير مكتملة لهذا التاريخ.</p>";
+      }
+
+      filtered.slice().reverse().forEach(order => {
+        totalRevenue += Number(order.total || 0);
+        let itemsText = [];
+
+        if (order.items) {
+          order.items.forEach(item => {
+            const qty = Number(item.qty || 1);
+            totalItemsCount += qty;
+            productCounts[item.name] = (productCounts[item.name] || 0) + qty;
+            itemsText.push(${item.name} (${qty}));
+          });
+        }
+
+        ordersListEl.innerHTML += 
+          <div class="order-item">
+            <div>
+              <strong>فاتورة #${order.serial || ""}</strong> • <span style="color:#666; font-size:13px;">${order.date || "بدون تاريخ"} | ${order.time || ""}</span>
+              <div style="margin-top:5px; font-size:14px;">👤 ${order.customerName || "عميل"} | 🛍️ ${itemsText.join(" ، ")}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <strong style="color:#10b981; font-size:16px;">${order.total} ريال</strong>
+              <button class="btn-danger" style="padding:5px 10px; font-size:12px;" onclick="deleteSingleOrder('${order.id}')">حذف</button>
+            </div>
+          </div>
+        ;
+      });
+
+      document.getElementById("total-revenue").innerText = totalRevenue + " ريال";
+      document.getElementById("total-orders").innerText = filtered.length;
+      document.getElementById("total-items").innerText = totalItemsCount;
+
+      const summaryEl = document.getElementById("products-summary");
+      summaryEl.innerHTML = "";
+      const sortedProducts = Object.entries(productCounts).sort((a, b) => b[1] - a[1]);
+
+      if (sortedProducts.length === 0) {
+        summaryEl.innerHTML = "<p style='color:#888;'>لا توجد مبيعات مسجلة.</p>";
+      } else {
+        sortedProducts.forEach(([name, count]) => {
+          summaryEl.innerHTML += `
+          <div class="product-row">
+              <span><strong>${name}</strong></span>
+              <span style="background:#f4f1ea; padding:2px 12px; border-radius:12px; font-weight:700;">${count} حبة</span>
+            </div>
+          ;
+        });
+      }
+    }
+
+    function deleteSingleOrder(orderId) {
+      if (confirm("هل أنت متأكد من حذف هذه الفاتورة نهائياً؟")) {
+        database.ref("orders/" + orderId).remove();
+      }
+    }
+
+    function deleteFilteredOrders() {
+      const selectedDate = document.getElementById("date-filter").value;
+      const toDelete = selectedDate ? allOrders.filter(o => o.date === selectedDate) : allOrders;
+      if (toDelete.length === 0) return alert("لا توجد فواتير لحذفها.");
+      if (confirm(تحذير: سيتم حذف (${toDelete.length}) فاتورة نهائياً من السجل. هل تريد المتابعة؟`)) {
+        toDelete.forEach(o => database.ref("orders/" + o.id).remove());
+      }
+    }
+  </script>
+</body>
+</html>
