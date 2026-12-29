@@ -184,7 +184,7 @@ function filterProducts(category, clickedButton) {
     const productCategory = product.getAttribute('data-category');
     
     if (category === 'all' || productCategory === category) {
-      product.style.display = 'flex';
+      product.style.display = 'grid';
     } else {
       product.style.display = 'none';
     }
