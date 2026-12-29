@@ -24,47 +24,70 @@
     <h2 class="section-title">قائمة المنتجات</h2>
 
     <div class="categories">
-  <button class="cat-item active" onclick="filterProducts('all', this)">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-    <span>الكل</span>
-  </button>
-  <button class="cat-item" onclick="filterProducts('cold', this)">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1.5 12h-9L6 8z"></path><path d="M5 8h14"></path><path d="M12 8l3-5"></path></svg>
-    <span>المشروبات الباردة</span>
-  </button>
-  <button class="cat-item" onclick="filterProducts('hot', this)">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
-    <span>المشروبات الساخنة</span>
-  </button>
-  <button class="cat-item" onclick="filterProducts('dessert', this)">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"></path><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"></path><path d="M2 21h20"></path></svg>
-    <span>الحلى</span>
-  </button>
-</div>
+      <button class="cat-item active" onclick="filterProducts('all', this)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        <span>الكل</span>
+      </button>
+      <button class="cat-item" onclick="filterProducts('cold', this)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 8h12l-1.5 12h-9L6 8z"></path>
+          <path d="M5 8h14"></path>
+          <path d="M12 8l3-5"></path>
+        </svg>
+        <span>المشروبات الباردة</span>
+      </button>
+      <button class="cat-item" onclick="filterProducts('hot', this)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+          <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+          <line x1="6" y1="1" x2="6" y2="4"></line>
+          <line x1="10" y1="1" x2="10" y2="4"></line>
+          <line x1="14" y1="1" x2="14" y2="4"></line>
+        </svg>
+        <span>المشروبات الساخنة</span>
+      </button>
+      <button class="cat-item" onclick="filterProducts('dessert', this)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"></path>
+          <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"></path>
+          <path d="M2 21h20"></path>
+        </svg>
+        <span>الحلى</span>
+      </button>
+    </div>
     <div class="products-grid">
       <div class="products-grid">
-  <div class="product-card" data-category="cold">
-    <img src="5857007572999672586_121.jpg" alt="آيس لاتيه">
-    <h3>آيس لاتيه</h3>
-    <p class="price">14 ريال</p>
-    <button class="add-btn" onclick="addToCart('آيس لاتيه', 14)">أضف للسلة</button>
-  </div>
+        <div class="product-card" data-category="cold">
+          <img src="5857007572999672586_121.jpg" alt="آيس لاتيه">
+          <h3>آيس لاتيه</h3>
+          <p class="price">14 ريال</p>
+          <button class="add-btn" onclick="addToCart('آيس لاتيه', 14)">أضف للسلة</button>
+        </div>
 
-  <div class="product-card" data-category="hot">
-    <img src="5860607159320645964_120.jpg" alt="قهوة أمريكية">
-    <h3>قهوة أمريكية</h3>
-    <p class="price">10 ريال</p>
-    <button class="add-btn" onclick="addToCart('قهوة أمريكية', 10)">أضف للسلة</button>
-  </div>
+        <div class="product-card" data-category="hot">
+          <img src="5860607159320645964_120.jpg" alt="قهوة أمريكية">
+          <h3>قهوة أمريكية</h3>
+          <p class="price">10 ريال</p>
+          <button class="add-btn" onclick="addToCart('قهوة أمريكية', 10)">أضف للسلة</button>
+        </div>
 
-  <div class="product-card" data-category="cold">
-    <img src="5857007572999672589_121.jpg" alt="ميلك شيك">
-    <h3>ميلك شيك</h3>
-    <p class="price">18 ريال</p>
-    <button class="add-btn" onclick="addToCart('ميلك شيك', 18)">أضف للسلة</button>
-  </div>
-</div>
-</main>
+        <div class="product-card" data-category="cold">
+          <img src="5857007572999672589_121.jpg" alt="ميلك شيك">
+          <h3>ميلك شيك</h3>
+          <p class="price">18 ريال</p>
+          <button class="add-btn" onclick="addToCart('ميلك شيك', 18)">أضف للسلة</button>
+        </div>
+      </div>
+  </main>
 
   <!-- الفوتر -->
   <footer>
@@ -128,14 +151,17 @@
       <button class="whatsapp-btn" onclick="closeSuccessModal()">طلب جديد</button>
     </div>
   </div>
-<!-- شريط متابعة حالة الطلب للعميل -->
-<div id="orderTrackerBox" style="display: none; position: fixed; top: 15px; left: 50%; transform: translateX(-50%); background: #5c3d24; color: #fff; padding: 12px 20px; border-radius: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 9999; text-align: center; width: 90%; max-width: 400px;">
-  <div style="font-size: 13px; opacity: 0.9;">حالة طلبك الحالي:</div>
-  <div id="orderStatusText" style="font-size: 16px; font-weight: bold; margin-top: 3px; color: #ffd54f;">تم استلام طلبك 🕒</div>
-</div>
+  <!-- شريط متابعة حالة الطلب للعميل -->
+  <div id="orderTrackerBox"
+    style="display: none; position: fixed; top: 15px; left: 50%; transform: translateX(-50%); background: #5c3d24; color: #fff; padding: 12px 20px; border-radius: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 9999; text-align: center; width: 90%; max-width: 400px;">
+    <div style="font-size: 13px; opacity: 0.9;">حالة طلبك الحالي:</div>
+    <div id="orderStatusText" style="font-size: 16px; font-weight: bold; margin-top: 3px; color: #ffd54f;">تم استلام
+      طلبك 🕒</div>
+  </div>
   <!-- مكتبات Firebase -->
   <script src="https://gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
   <script src="https://gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
   <script src="script.js?v=3"></script>
 </body>
+
 </html>
