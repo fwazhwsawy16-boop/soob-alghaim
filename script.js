@@ -180,11 +180,11 @@ function filterProducts(category, clickedButton) {
 
   // 2. إظهار المنتجات المطابقة للتصنيف وإخفاء البقية
   const products = document.querySelectorAll('.product-card');
-  products.forEach(product => {
+  products.foarEach(product => {
     const productCategory = product.getAttribute('data-category');
     
     if (category === 'all' || productCategory === category) {
-      product.style.display = 'grid';
+    product.style.display = '';  
     } else {
       product.style.display = 'none';
     }
