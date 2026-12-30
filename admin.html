@@ -169,19 +169,23 @@
             productCounts[item.name] = (productCounts[item.name] || 0) + qty;
             itemsText.push(item.name + " (" + qty + ")");
           });
-        }
+    }
 
-        ordersListEl.innerHTML += 
-          '<div class="order-item">' +
-            '<div>' +
-              '<strong>فاتورة #' + (order.serial || "") + '</strong> • <span style="color:#666; font-size:13px;">' + (order.date  "بدون تاريخ") + ' | ' + (order.time || "") + '</span>' +
-              '<div style="margin-top:5px; font-size:14px;">👤 ' + (order.customerName || "عميل") + ' | 🛍️ ' + itemsText.join(" ، ") + '</div>' +
-            '</div>' +
-            '<div style="display:flex; align-items:center; gap:12px;">' +
-              '<strong style="color:#10b981; font-size:16px;">' + order.total + ' ريال</strong>' +
-              '<button class="btn-danger" style="padding:5px 10px; font-size:12px;" onclick="deleteSingleOrder(\'' + order.id + '\')">حذف</button>' +
-            '</div>' +
-          '</div>';
+        ordersListEl.innerHTML += `
+            <div class="order-item">
+                <div>
+                    <strong>طلب #${order.serial || ""}</strong> <span style="color:#666; font-size:13px;">${order.date || ""}</span>
+                    <div style="margin-top:5px; font-size:14px;">👤 ${order.customerName || "عميل"} | 📦 ${itemsText.join("، ")}</div>
+                </div>
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <strong style="color:#10b981; font-size:16px;">${order.total} ريال</strong>
+                    <button class="btn-danger" style="padding:5px 10px; font-size:12px;" onclick="deleteSingleOrder('${order.id}')">حذف</button>
+                </div>
+            </div>
+        ;
+    });
+
+    document.getElementById("total-revenue").innerText = totalRevenue + " ريال";
       });
 
       document.getElementById("total-revenue").innerText = totalRevenue + " ريال";
