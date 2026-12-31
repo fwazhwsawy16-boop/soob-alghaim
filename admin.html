@@ -219,7 +219,7 @@
       if (confirm("تحذير: سيتم حذف الفواتير المعروضة نهائياً. هل تريد المتابعة؟")) {
         toDelete.forEach(o => database.ref("orders/" + o.id).remove());
       }
-    
+    }   
   </script>
 </body>
 </html>
