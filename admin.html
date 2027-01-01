@@ -144,8 +144,10 @@
     function renderData() {
       const selectedDate = document.getElementById("date-filter").value;
       const filtered = selectedDate 
-        ? allOrders.filter(o => o.date === selectedDate)
-        : allOrders;
+  ? allOrders.filter(o => {
+      const orderDate = o.date || (o.timestamp ? new Date(o.timestamp).toISOString().split('T')[0] : new Date().toISOString().split('T')[0]);
+      return orderDate === selectedDate;
+    }) }) : allOrders;
 
       let totalRevenue = 0;
       let totalItemsCount = 0;
