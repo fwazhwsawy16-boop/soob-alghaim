@@ -104,6 +104,7 @@
         document.getElementById("dashboard").style.display = "block";
       } else {
         alert("الرقم السري غير صحيح!");
+        
       }
     }
 
@@ -128,7 +129,7 @@
       allOrders = [];
       if (data) {
         Object.entries(data).forEach(([id, order]) => {
-          if (order.status === "مكتمل") {
+          if (order.status === "مكتمل" ||  order.status === "تم التسليم" || order.status === "delivered") {
             allOrders.push({ id, ...order });
           }
         });
@@ -203,6 +204,7 @@
             '<div class="product-row">' +
               '<span><strong>' + name + '</strong></span>' +
               '<span style="background:#f4f1ea; padding:2px 12px; border-radius:12px; font-weight:700;">' + count + ' حبة</span>' +
+            
             '</div>';
         });
       }
