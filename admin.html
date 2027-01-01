@@ -109,9 +109,9 @@
     }
 
     const firebaseConfig = {
-      apiKey: "AIzaSyA-g7KKToXH72s8EnxKAnztn2jv_hFw8P8",
-      authDomain: "cafe-orders-c9df0.firebaseapp.com",
-      databaseURL: "https://cafe-orders-c9df0-defau1t-rtdb.firebaseio.com",
+      apiKey: "AIzaSyA-g7KKToXH72s0EnxkANztn2jv_hFw8P8",
+      authDomain:"cafe-orders-c9df0.firebaseapp.com",
+      databaseURL:"https://cafe-orders-c9df0-default-rtdb.firebaseio.com",
       projectId: "cafe-orders-c9df0",
       storageBucket: "cafe-orders-c9df0.firebasestorage.app",
       messagingSenderId: "371270526890",
@@ -120,6 +120,7 @@
 
     firebase.initializeApp(firebaseConfig);
     const database = firebase.database();
+
     let allOrders = [];
 
     document.getElementById("date-filter").value = new Date().toISOString().split('T')[0];
