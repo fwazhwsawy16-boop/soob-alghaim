@@ -197,15 +197,13 @@ function trackOrderStatus(orderId) {
 
   database.ref("orders/" + orderId + "/status").on("value", (snapshot) => {
     const status = snapshot.val();
-    if (status) {
-      trackerBox.style.display = "block";
-      statusText.innerText = status;
-
-      if (status.includes("تم التسليم")) {
-        setTimeout(() => {
-          trackerBox.style.display = "none";
-          localStorage.removeItem("lastOrderId");
-        }, 10000);
+  if (status) {
+      if (status.includes("مكتمل") || status.includes("جاهز") || status.includes("تم التسليم")) {
+        trackerBox.style.display = "none";
+        localStorage.removeItem("lastOrderId");
+      } else {
+        trackerBox.style.display = "block";
+        statusText.innerText = status;
       }
     }
   });
